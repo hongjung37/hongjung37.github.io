@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dldl2_ 포트폴리오</title>
+<meta name="description" content="피규어 사진과 애니송을 위한 AI 도구를 만드는 dldl2_의 포트폴리오. 피규어 포토 그레이더와 AniTune을 소개합니다.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="dldl2_ 포트폴리오">
+<meta property="og:description" content="피규어를 찍고 애니송을 들으면서, 필요한 도구를 직접 만듭니다.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b111a" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard-jp/dist/web/variable/pretendardvariable-jp-dynamic-subset.min.css">
+<link rel="stylesheet" href="style.css">
+<script>
+(function(){try{var s=localStorage.getItem('theme');if(s?s==='dark':matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.classList.add('dark')}catch(e){}})();
+</script>
+</head>
+<body>
+<a class="skip" href="#work">작업으로 바로 가기</a>
+
+<header class="top" id="top">
+  <nav aria-label="주요 메뉴">
+    <a href="#work">작업</a>
+    <a href="#more">다른 작업</a>
+    <a href="#about">소개</a>
+  </nav>
+  <a class="brand" href="#top">dldl2_</a>
+  <div class="actions">
+    <button class="icon-btn" id="theme" type="button" aria-label="다크룸 모드" aria-pressed="false">◐</button>
+    <a class="btn solid" href="https://github.com/hongjung37">GitHub</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-head">
+      <h1 id="hero-title">피규어를 찍고 애니송을 들으면서,<br>필요한 도구를 직접 만듭니다.</h1>
+      <div class="hero-side">
+        <div class="seg" role="group" aria-label="곡선에 세울 것">
+          <button type="button" data-mode="photo" aria-pressed="true">피규어 사진</button>
+          <button type="button" data-mode="song" aria-pressed="false">애니송 셋리</button>
+        </div>
+        <p id="mode-note"></p>
+      </div>
+    </div>
+
+    <div class="stage" id="stage" role="group" aria-label="3D 곡선 위의 카드. 좌우 화살표 키로 넘길 수 있습니다.">
+      <svg id="curve" aria-hidden="true"><path class="area"/><path class="line"/></svg>
+      <div class="world" id="world"></div>
+    </div>
+
+    <div class="caption">
+      <div class="value"><strong id="cap-value"></strong><span id="cap-unit"></span></div>
+      <div class="words" aria-live="polite">
+        <h2 id="cap-title"></h2>
+        <p id="cap-text"></p>
+      </div>
+      <div class="step">
+        <button class="btn" type="button" id="prev" aria-label="이전 카드">←</button>
+        <button class="btn" type="button" id="next" aria-label="다음 카드">→</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="project" id="work" aria-labelledby="grader-title">
+    <div class="project-head">
+      <h2 id="grader-title">피규어 포토 그레이더</h2>
+      <p class="lead">피규어 사진을 AI가 채점하고 비평합니다. 비슷한 컷을 나란히 놓고 고른 뒤 Lightroom으로 넘길 수 있습니다.</p>
+      <a class="btn" href="https://github.com/hongjung37/figure-photo-grader">코드 보기</a>
+    </div>
+    <figure>
+      <img class="on-light" src="assets/shots/grader-light.webp" width="1800" height="1125" alt="점수가 높은 순서로 정렬한 피규어 사진 모자이크 갤러리">
+      <img class="on-dark" src="assets/shots/grader-dark.webp" width="1800" height="1125" alt="다크룸 모드의 피규어 사진 모자이크 갤러리" loading="lazy">
+    </figure>
+    <div class="story">
+      <div>
+        <h3>AI 점수를 그대로 믿지 않습니다</h3>
+        <p>같은 사진 67장에 직접 점수를 매겨 비교했더니 AI가 평균 0.50점 후했습니다. 그래서 내 채점 기준을 학습하는 보정 모델을 붙였고, 평균 오차가 0.63점에서 0.41점으로 줄었습니다.</p>
+        <p>표본이 적을 때 과하게 맞추지 않도록 한 장씩 빼고 검증합니다. 그렇게 잰 오차도 0.42점입니다.</p>
+        <p class="stack">Python, SQLite, JavaScript, Gemini, OpenAI</p>
+      </div>
+      <figure>
+        <img class="on-light" src="assets/shots/grader-calibration-light.webp" width="1800" height="860" loading="lazy" alt="AI 점수와 내 점수를 비교한 산점도와 보정 결과">
+        <img class="on-dark" src="assets/shots/grader-calibration-dark.webp" width="1800" height="860" loading="lazy" alt="다크룸 모드의 점수 보정 화면">
+      </figure>
+    </div>
+  </section>
+
+  <section class="project" aria-labelledby="anitune-title">
+    <div class="project-head">
+      <h2 id="anitune-title">AniTune</h2>
+      <p class="lead">좋아하는 작품을 고르면 오프닝부터 앵콜까지 순서를 짠 애니송 셋리를 만듭니다. 앱에서 듣고 YouTube Music과 Spotify에 저장합니다.</p>
+      <a class="btn" href="https://github.com/hongjung37/anisong-playlist-maker">코드 보기</a>
+    </div>
+    <figure>
+      <img class="on-light" src="assets/shots/anitune-light.webp" width="1800" height="1125" loading="lazy" alt="곡마다 작품 커버를 에너지 높이에 세운 AniTune 셋리 화면">
+      <img class="on-dark" src="assets/shots/anitune-dark.webp" width="1800" height="1125" loading="lazy" alt="다크 모드의 AniTune 셋리 화면">
+      <figcaption>API 키 없이 실행했을 때 나오는 샘플 셋리입니다.</figcaption>
+    </figure>
+    <div class="notes">
+      <div>
+        <h3>곡 목록이 아니라 흐름을 만듭니다</h3>
+        <p>곡마다 에너지를 추정해 한 곡선으로 보여 줍니다. 곡은 그대로 두고 순서만 다듬거나, 마음에 안 드는 한 곡만 바꿀 수 있습니다.</p>
+      </div>
+      <div>
+        <h3>AI가 틀린 곡을 표시합니다</h3>
+        <p>고른 곡을 실제 영상과 맞춰 봅니다. 영상을 찾지 못했거나 결과가 의심스러우면 곡명 확인이 필요하다고 알려 줍니다.</p>
+      </div>
+      <div>
+        <h3>기다리는 동안 먼저 보여 줍니다</h3>
+        <p>AI가 곡을 완성하는 대로 화면에 띄우고 커버와 영상은 뒤이어 채웁니다. 한 번 찾은 영상은 저장해 API 할당량을 아낍니다.</p>
+      </div>
+    </div>
+    <p class="stack">Next.js, TypeScript, Tailwind CSS, Gemini, Playwright</p>
+  </section>
+
+  <section class="project side flip" aria-labelledby="face-title">
+    <figure>
+      <img src="assets/shots/face-deleter.webp" width="1600" height="1000" loading="lazy" alt="영상을 넣는 곳과 얼굴 찾기 설정이 있는 얼굴 가림 도우미 화면">
+    </figure>
+    <div>
+      <h2 id="face-title">얼굴 가림 도우미</h2>
+      <p class="lead">학교 행사 영상을 올리기 전에 학생 얼굴을 이모지나 모자이크로 가리는 도구입니다.</p>
+      <p>영상은 기기 밖으로 나가지 않습니다. 얼굴을 찾고 가린 영상을 저장하는 일까지 브라우저 안에서 끝납니다. 한 명이라도 놓치는 것이 더 위험하므로, 의심스러운 결과는 버리지 않고 사람이 확인하게 합니다.</p>
+      <p class="stack">JavaScript, 얼굴 검출과 자세 추정 모델</p>
+      <p class="links"><a href="https://hongjung37.github.io/face-deleter/">직접 써 보기</a><a href="https://github.com/hongjung37/face-deleter">코드 보기</a></p>
+    </div>
+  </section>
+
+  <section class="more" id="more" aria-labelledby="more-title">
+    <h2 id="more-title">다른 작업</h2>
+    <ul>
+      <li><a href="https://github.com/ai-ocst-team/ai-studio-week09"><strong>Photo Culling AI</strong><span>여러 컷 중 가장 좋은 한 장을 고르고 이유를 설명하는 팀 프로젝트</span><em>Python, Streamlit, Claude</em></a></li>
+      <li><a href="https://github.com/hongjung37/cascade-labeler-studio"><strong>Cascade Labeler</strong><span>저렴한 모델로 사진을 먼저 분류하고, 애매한 사진만 상위 모델에 맡기는 정리 도구</span><em>Python, SQLite</em></a></li>
+      <li><a href="https://github.com/hongjung37/figure-db-maker"><strong>Figure DB Maker</strong><span>선반 사진에서 피규어를 찾아 배경을 지우고 CSV, JSON, Notion 목록으로 정리</span><em>Python, TypeScript</em></a></li>
+      <li><a href="https://github.com/hongjung37/chino-study-notes"><strong>Chino Study Notes</strong><span>강의 PDF를 퀴즈와 수식이 있는 HTML 노트로 바꾸는 에이전트 스킬</span><em>Python, KaTeX, Mermaid</em></a></li>
+    </ul>
+  </section>
+
+  <section class="about" id="about" aria-labelledby="about-title">
+    <h2 id="about-title">소개</h2>
+    <div>
+      <p>서강대학교에서 컴퓨터공학을 공부하는 2학년입니다. 애니메이션, 피규어 사진, 공부처럼 제가 좋아하고 자주 하는 일에서 불편한 점을 찾아 작은 AI 도구로 만듭니다.</p>
+      <p>Python과 TypeScript를 주로 쓰고 C, C++, Java도 다룹니다.</p>
+      <p class="links"><a href="https://github.com/hongjung37">GitHub</a><a href="https://solved.ac/u/gkwjddbs3">solved.ac</a><a href="https://github.com/ai-ocst-team">ai-ocst-team</a></p>
+    </div>
+  </section>
+</main>
+<script type="module" src="main.js"></script>
+</body>
+</html>
